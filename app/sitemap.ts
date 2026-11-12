@@ -260,7 +260,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             post.publishedAt ??
             now,
 
-          changeFrequency: "monthly",
+          changeFrequency: "weekly",
 
           priority: 0.75,
         }));
