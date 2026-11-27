@@ -68,7 +68,7 @@ function getMelbourneBusinessStatus() {
 
   return {
     isOpen,
-    label: isOpen ? "Open Now" : "Hours: 8 AM – 9 PM",
+    label: isOpen ? "Open Now" : "Hours: 7 AM – 9 PM",
   };
 }
 
@@ -90,7 +90,7 @@ export default async function FloatingCallButton() {
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:px-0 sm:pb-0">
       <a
         href={href}
-        aria-label={`Call ${settings.phone || "Mobile Car Services"}. Business hours Monday to Sunday, 8 AM to 9 PM Melbourne time.`}
+        aria-label={`Call ${settings.phone || "Mobile Car Services"}. Business hours Monday to Sunday, 7 AM to 9 PM Melbourne time.`}
         className="
           pointer-events-auto
           group
