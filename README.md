@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mobile Car Services — Website
 
-## Getting Started
+A professional web presence for **Mobile Car Services**, an automotive service business operating in Melbourne, Australia.
 
-First, run the development server:
+🌐 **Live Website:** https://www.mobilecarservices.com.au/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📌 Project Overview
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Mobile Car Services is a business website designed to establish a strong online presence, showcase automotive services, and help customers discover the business online.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The website focuses on presenting services clearly, building customer trust, and making it easier for potential customers to explore available automotive assistance.
 
-## Learn More
+## 🎯 Project Goals
 
-To learn more about Next.js, take a look at the following resources:
+- Build a professional and responsive business website.
+- Present automotive services in a clear and structured way.
+- Improve the business's online visibility.
+- Create a smooth browsing experience across desktop and mobile devices.
+- Support search engine optimisation (SEO).
+- Establish a strong digital presence in the Australian automotive market.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ✨ Key Highlights
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Professional business-focused website design.
+- Responsive layouts for different screen sizes.
+- Structured service and business information.
+- SEO-focused website structure.
+- User-friendly navigation.
+- Performance and accessibility optimisation.
+- Dedicated online presence for the Australian market.
 
-## Deploy on Vercel
+## 🌏 Business Market
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Location:** Melbourne, Australia  
+**Industry:** Automotive Services  
+**Website:** https://www.mobilecarservices.com.au/
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Development
+
+This project was developed as part of professional web development work, with a focus on usability, maintainability, responsive design, and search visibility.
+
+## 📈 Performance & SEO
+
+The project includes attention to:
+
+- Search engine optimisation.
+- Page structure and metadata.
+- Responsive website experience.
+- Performance optimisation.
+- Accessibility and best practices.
+
+## 🚀 Live Project
+
+Visit the live website:
+
+https://www.mobilecarservices.com.au/
+
+---
+
+## 👨‍💻 Developer
+
+**Aman Digital Solutions**
+
+Web Development & Digital Solutions Studio  
+Shimla, Himachal Pradesh, India
+
+🌐 https://www.amandigitalsolutions.com/
+
+Building modern websites, web applications, and digital solutions for businesses.
+
+---
+
+*Developed with a focus on quality, usability, and real-world business needs.*
