@@ -78,6 +78,9 @@ function phoneHref(phone: string) {
   return /\d/.test(normalized) ? `tel:${normalized}` : null;
 }
 
+
+
+
 export default async function FloatingCallButton() {
   const settings = await getFloatingCallSettings();
 
