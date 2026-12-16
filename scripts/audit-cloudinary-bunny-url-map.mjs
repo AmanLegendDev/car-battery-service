@@ -108,14 +108,14 @@ function restoreId(id) {
 
 async function verifyAsset(asset) {
   const url = bunnyUrl(asset.storagePath);
-  let response = await fetch(url, { method: "HEAD", redirect: "follow" });
+  let response = await fetch(url, { method: "HEAD", headers: { "Accept-Encoding": "identity" }, redirect: "follow" });
   let length = Number(response.headers.get("content-length") || 0);
   let lengthCheck = length === 0 ? "not-returned" : length === asset.bytes ? "match" : "mismatch";
 
   // Some Bunny responses omit Content-Length. In that case, download the
   // object once and compare its actual byte length before allowing cutover.
   if (response.ok && lengthCheck !== "match") {
-    const bodyResponse = await fetch(url, { method: "GET", redirect: "follow" });
+    const bodyResponse = await fetch(url, { method: "GET", headers: { "Accept-Encoding": "identity" }, redirect: "follow" });
     response = bodyResponse;
     if (bodyResponse.ok) {
       const bytes = await bodyResponse.arrayBuffer();
