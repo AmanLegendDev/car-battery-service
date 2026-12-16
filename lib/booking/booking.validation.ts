@@ -41,13 +41,42 @@ const optionalEmailSchema = z
   .email("Please enter a valid email address.")
   .or(z.literal(""));
 
-const cloudinaryUrlSchema = z
+const BUNNY_CDN_HOSTNAME =
+  process.env.NEXT_PUBLIC_BUNNY_CDN_HOSTNAME ||
+  "mobile-car-services-media-au.b-cdn.net";
+
+const BUNNY_STORAGE_ZONE =
+  process.env.NEXT_PUBLIC_BUNNY_STORAGE_ZONE ||
+  "mobile-car-services-media-au";
+
+/**
+ * Keep accepting existing Cloudinary URLs during the staged cutover.
+ * Bunny URLs are restricted to this project's CDN hostname and storage path.
+ */
+function isAllowedMediaUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+
+    if (url.protocol !== "https:") return false;
+    if (url.hostname === "res.cloudinary.com") return true;
+
+    return (
+      url.hostname === BUNNY_CDN_HOSTNAME &&
+      url.pathname.startsWith(
+        `/${BUNNY_STORAGE_ZONE}/car-battery-service/`
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
+const mediaUrlSchema = z
   .string()
   .url("Invalid media URL.")
   .refine(
-    (value) =>
-      value.startsWith("https://res.cloudinary.com/"),
-    "Only secure Cloudinary media URLs are allowed."
+    isAllowedMediaUrl,
+    "Only secure Cloudinary or configured Bunny CDN media URLs are allowed."
   );
 
 /* =========================================
@@ -139,13 +168,13 @@ export const bookingServiceSchema = z.object({
     .default(""),
 
   images: z
-    .array(cloudinaryUrlSchema)
+    .array(mediaUrlSchema)
     .max(5, "Maximum 5 vehicle images are allowed.")
     .default([]),
 
   video: z
     .union([
-      cloudinaryUrlSchema,
+      mediaUrlSchema,
       z.literal(""),
     ])
     .default(""),
