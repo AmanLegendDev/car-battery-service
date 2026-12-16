@@ -8,7 +8,7 @@ if (!hostname) {
 
 const manifestPath = resolve(process.cwd(), ".migration/bunny-assets.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-const baseUrl = `https://${hostname.replace(/^https?:\\/\\//, "").replace(/\\/+$/, "")}`;
+const baseUrl = `https://${hostname.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
 
 let verified = 0;
 let failed = 0;
