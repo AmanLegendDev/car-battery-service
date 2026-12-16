@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 
 const REQUIRED = ["MONGODB_URI", "BUNNY_STORAGE_ZONE", "BUNNY_CDN_HOSTNAME"];
 for (const key of REQUIRED) {
-  if (!process.env[key]?.trim()) throw new Error(\`Missing environment variable: \${key}\`);
+  if (!process.env[key]?.trim()) throw new Error(`Missing environment variable: ${key}`);
 }
 
 const zone = process.env.BUNNY_STORAGE_ZONE.trim();
@@ -20,10 +20,10 @@ const apply = process.argv.includes("--apply");
 
 const csvCell = (value) => {
   const text = value == null ? "" : String(value);
-  return /[",\r\n]/.test(text) ? \`"\${text.replace(/"/g, '""')}"\` : text;
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 const encodePath = (path) => path.split("/").map(encodeURIComponent).join("/");
-const bunnyUrl = (path) => \`https://\${hostname}/\${encodeURIComponent(zone)}/\${encodePath(path)}\`;
+const bunnyUrl = (path) => `https://${hostname}/${encodeURIComponent(zone)}/${encodePath(path)}`;
 
 function readAssetPathFromCloudinaryUrl(value) {
   let url;
@@ -52,12 +52,12 @@ function loadManifest(manifest) {
     if (!asset.storagePath?.startsWith(prefix + "/") ||
         asset.storagePath.split("/").includes("..") ||
         !asset.secureUrl || !Number.isSafeInteger(asset.bytes) || asset.bytes <= 0) {
-      throw new Error(\`Invalid manifest asset: \${asset.storagePath || "(missing path)"}\`);
+      throw new Error(`Invalid manifest asset: ${asset.storagePath || "(missing path)"}`);
     }
-    if (byPath.has(asset.storagePath)) throw new Error(\`Duplicate storage path: \${asset.storagePath}\`);
+    if (byPath.has(asset.storagePath)) throw new Error(`Duplicate storage path: ${asset.storagePath}`);
     const source = new URL(asset.secureUrl);
     if (source.protocol !== "https:" || source.hostname !== "res.cloudinary.com") {
-      throw new Error(\`Unexpected source URL: \${asset.secureUrl}\`);
+      throw new Error(`Unexpected source URL: ${asset.secureUrl}`);
     }
     byPath.set(asset.storagePath, asset);
   }
@@ -111,22 +111,18 @@ async function verifyAsset(asset) {
   let length = Number(response.headers.get("content-length") || 0);
   let lengthCheck = length === 0 ? "not-returned" : length === asset.bytes ? "match" : "mismatch";
 
-  if (response.ok && lengthCheck === "not-returned") {
-    const probe = await fetch(url, {
-      method: "GET",
-      headers: { Range: "bytes=0-0" },
-      redirect: "follow",
-    });
-    response = probe;
-    const range = probe.headers.get("content-range") || "";
-    const total = Number(range.split("/").at(-1));
-    if (Number.isFinite(total) && total > 0) {
-      length = total;
-      lengthCheck = total === asset.bytes ? "match" : "mismatch";
+  // Some Bunny responses omit Content-Length. In that case, download the
+  // object once and compare its actual byte length before allowing cutover.
+  if (response.ok && lengthCheck !== "match") {
+    const bodyResponse = await fetch(url, { method: "GET", redirect: "follow" });
+    response = bodyResponse;
+    if (bodyResponse.ok) {
+      const bytes = await bodyResponse.arrayBuffer();
+      length = bytes.byteLength;
+      lengthCheck = length === asset.bytes ? "match" : "mismatch";
     } else {
-      lengthCheck = "not-returned";
+      lengthCheck = "mismatch";
     }
-    await probe.body?.cancel().catch(() => {});
   }
 
   return {
@@ -136,7 +132,7 @@ async function verifyAsset(asset) {
     expectedBytes: asset.bytes,
     receivedBytes: length || null,
     sizeCheck: lengthCheck,
-    verified: response.ok && lengthCheck !== "mismatch",
+    verified: response.ok && lengthCheck === "match",
   };
 }
 
@@ -315,12 +311,12 @@ async function main() {
       { $set: set }
     );
     if (result.matchedCount !== 1) {
-      throw new Error(\`CUTOVER STOPPED: expected exactly one document for \${doc.collection}/\${doc.id.value}; restore from \${backupPath} if needed.\`);
+      throw new Error(`CUTOVER STOPPED: expected exactly one document for ${doc.collection}/${doc.id.value}; restore from ${backupPath} if needed.`);
     }
     updated++;
   }
 
-  console.log(\`CUTOVER COMPLETE — updated \${updated} documents.\`);
+  console.log(`CUTOVER COMPLETE — updated ${updated} documents.`);
   console.log("Backup for rollback:", backupPath);
   console.log("Cloudinary originals were not deleted.");
 }
