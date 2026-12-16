@@ -17,6 +17,7 @@ const csvPath = resolve(outputDir, "cloudinary-to-bunny-url-mapping.csv");
 const jsonPath = resolve(outputDir, "cloudinary-to-bunny-url-mapping.json");
 const backupPath = resolve(outputDir, "cloudinary-url-cutover-backup.json");
 const apply = process.argv.includes("--apply");
+const rollback = process.argv.includes("--rollback");
 
 const csvCell = (value) => {
   const text = value == null ? "" : String(value);
@@ -146,6 +147,25 @@ async function main() {
   });
   const db = mongoose.connection.db;
   if (!db) throw new Error("MongoDB connection did not expose a database.");
+
+  if (rollback) {
+    const backup = JSON.parse(await readFile(backupPath, "utf8"));
+    if (!Array.isArray(backup.documents)) throw new Error("Rollback backup is invalid.");
+    let restored = 0;
+    for (const item of backup.documents) {
+      const originalValues = Object.fromEntries(item.fields.map(({ path, original }) => [path, original]));
+      const result = await db.collection(item.collection).updateOne(
+        { _id: restoreId(item.id) },
+        { $set: originalValues }
+      );
+      if (result.matchedCount !== 1) {
+        throw new Error(`Rollback stopped: expected one document in ${item.collection} with ID ${item.id.value}.`);
+      }
+      restored++;
+    }
+    console.log(`Rollback complete — restored ${restored} documents from ${backupPath}.`);
+    return;
+  }
 
   const collections = (await db.listCollections().toArray()).filter((item) => !item.name.startsWith("system."));
   const documentsToUpdate = [];
