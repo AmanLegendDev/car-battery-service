@@ -6,6 +6,11 @@ if (!hostname) {
   throw new Error("Missing BUNNY_CDN_HOSTNAME. Set it to your Pull Zone hostname, without https://.");
 }
 
+const storageZone = process.env.BUNNY_STORAGE_ZONE?.trim();
+if (!storageZone) {
+  throw new Error("Missing BUNNY_STORAGE_ZONE. Set it to your Bunny Storage Zone name.");
+}
+
 const manifestPath = resolve(process.cwd(), ".migration/bunny-assets.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const baseUrl = `https://${hostname.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
@@ -15,7 +20,7 @@ let failed = 0;
 
 for (let index = 0; index < manifest.assets.length; index++) {
   const asset = manifest.assets[index];
-  const url = `${baseUrl}/${asset.storagePath.split("/").map(encodeURIComponent).join("/")}`;
+  const url = `${baseUrl}/${encodeURIComponent(storageZone)}/${asset.storagePath.split("/").map(encodeURIComponent).join("/")}`;
 
   try {
     const response = await fetch(url, { method: "HEAD", redirect: "follow" });
