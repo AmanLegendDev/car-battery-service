@@ -41,14 +41,22 @@ const optionalEmailSchema = z
   .email("Please enter a valid email address.")
   .or(z.literal(""));
 
-const cloudinaryUrlSchema = z
+const supportedMediaUrlSchema = z
   .string()
   .url("Invalid media URL.")
-  .refine(
-    (value) =>
-      value.startsWith("https://res.cloudinary.com/"),
-    "Only secure Cloudinary media URLs are allowed."
-  );
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:") return false;
+      if (url.hostname === "res.cloudinary.com") return true;
+      return (
+        url.hostname === "mobile-car-services-media-au.b-cdn.net" &&
+        url.pathname.startsWith("/mobile-car-services-media-au/car-battery-service/")
+      );
+    } catch {
+      return false;
+    }
+  }, "Only approved Cloudinary or Bunny CDN media URLs are allowed.");
 
 /* =========================================
    STEP 1 — VEHICLE
@@ -139,13 +147,13 @@ export const bookingServiceSchema = z.object({
     .default(""),
 
   images: z
-    .array(cloudinaryUrlSchema)
+    .array(supportedMediaUrlSchema)
     .max(5, "Maximum 5 vehicle images are allowed.")
     .default([]),
 
   video: z
     .union([
-      cloudinaryUrlSchema,
+      supportedMediaUrlSchema,
       z.literal(""),
     ])
     .default(""),

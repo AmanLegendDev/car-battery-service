@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "mobile-car-services-media-au.b-cdn.net",
+        pathname: "/mobile-car-services-media-au/car-battery-service/**",
+      },
     ],
   },
 };
