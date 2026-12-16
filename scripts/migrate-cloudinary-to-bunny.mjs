@@ -135,37 +135,82 @@ async function fetchWithRetry(url, options, label) {
   throw lastError ?? new Error(`${label}: request failed`);
 }
 
-async function uploadAsset(asset) {
-  const sourceUrl = new URL(asset.secure_url);
-  if (sourceUrl.protocol !== "https:" || sourceUrl.hostname !== "res.cloudinary.com") {
-    throw new Error(`Refusing unexpected source URL for ${asset.public_id}`);
+function contentTypeFor(asset) {
+  if (asset.resourceType === "raw") return "application/octet-stream";
+  if (asset.resourceType === "image") {
+    if (asset.format === "jpg" || asset.format === "jpeg") return "image/jpeg";
+    return asset.format ? `image/${asset.format}` : "application/octet-stream";
+  }
+  return asset.format ? `video/${asset.format}` : "video/mp4";
+}
+
+function validateManifest(manifest) {
+  if (!manifest || typeof manifest !== "object" || !Array.isArray(manifest.assets)) {
+    throw new Error("Manifest is missing or invalid. Run the dry run first.");
+  }
+  if (manifest.cloudName !== process.env.CLOUDINARY_CLOUD_NAME) {
+    throw new Error("Manifest Cloudinary cloud name does not match the configured account.");
+  }
+  if (manifest.storageZone !== zone || manifest.prefix !== prefix) {
+    throw new Error("Manifest storage zone or folder does not match this migration configuration.");
+  }
+  if (manifest.totalAssets !== manifest.assets.length) {
+    throw new Error("Manifest totalAssets does not match its asset entry count.");
+  }
+  const totalBytes = manifest.assets.reduce((sum, asset) => sum + (Number(asset.bytes) || 0), 0);
+  if (totalBytes !== manifest.totalBytes) {
+    throw new Error("Manifest totalBytes does not match the sum of its asset sizes.");
   }
 
-  const source = await fetchWithRetry(sourceUrl, {}, `Cloudinary download ${asset.public_id}`);
+  const keys = new Set();
+  const paths = new Set();
+  for (const asset of manifest.assets) {
+    if (!asset.key || !asset.storagePath || !asset.secureUrl || !Number.isSafeInteger(asset.bytes) || asset.bytes <= 0) {
+      throw new Error("Manifest contains an asset with missing or invalid required fields.");
+    }
+    if (!["image", "video", "raw"].includes(asset.resourceType)) {
+      throw new Error(`Unsupported resource type in manifest: ${asset.resourceType}`);
+    }
+    if (!asset.storagePath.startsWith(`${prefix}/`) || asset.storagePath.startsWith("/") || asset.storagePath.split("/").includes("..")) {
+      throw new Error(`Unsafe Bunny storage path in manifest: ${asset.storagePath}`);
+    }
+    const sourceUrl = new URL(asset.secureUrl);
+    if (sourceUrl.protocol !== "https:" || sourceUrl.hostname !== "res.cloudinary.com") {
+      throw new Error(`Unexpected Cloudinary source URL in manifest: ${asset.secureUrl}`);
+    }
+    if (keys.has(asset.key)) throw new Error(`Duplicate manifest asset key: ${asset.key}`);
+    if (paths.has(asset.storagePath)) throw new Error(`Duplicate manifest storage path: ${asset.storagePath}`);
+    keys.add(asset.key);
+    paths.add(asset.storagePath);
+  }
+}
+
+async function uploadAsset(asset) {
+  const sourceUrl = new URL(asset.secureUrl);
+  const source = await fetchWithRetry(sourceUrl, {}, `Cloudinary download ${asset.key}`);
   if (!source.ok) {
     const detail = await source.text().catch(() => "");
     throw new Error(`Cloudinary download failed (${source.status}): ${detail.slice(0, 300)}`);
   }
 
   const file = Buffer.from(await source.arrayBuffer());
-  if (asset.bytes && file.length !== asset.bytes) {
-    throw new Error(`Source size mismatch for ${asset.public_id}: expected ${asset.bytes}, received ${file.length}`);
+  if (file.length !== asset.bytes) {
+    throw new Error(`Source size mismatch for ${asset.storagePath}: expected ${asset.bytes}, received ${file.length}`);
   }
 
-  const storagePath = getStoragePath(asset);
-  const targetUrl = `${endpoint}/${encodeURIComponent(zone)}/${encodePath(storagePath)}`;
+  const targetUrl = `${endpoint}/${encodeURIComponent(zone)}/${encodePath(asset.storagePath)}`;
   const response = await fetchWithRetry(
     targetUrl,
     {
       method: "PUT",
       headers: {
         AccessKey: password,
-        "Content-Type": source.headers.get("content-type") || "application/octet-stream",
+        "Content-Type": contentTypeFor(asset),
         "Content-Length": String(file.length),
       },
       body: file,
     },
-    `Bunny upload ${storagePath}`
+    `Bunny upload ${asset.storagePath}`
   );
 
   if (!response.ok) {
@@ -173,55 +218,59 @@ async function uploadAsset(asset) {
     throw new Error(`Bunny upload failed (${response.status}): ${detail.slice(0, 500)}`);
   }
 
-  return { bytes: file.length, storagePath };
+  return { bytes: file.length, storagePath: asset.storagePath };
 }
 
 async function main() {
   console.log("\nCloudinary → Bunny Storage migration");
-  console.log(`Mode: ${uploadMode ? "UPLOAD" : "DRY RUN"}`);
+  console.log(`Mode: ${uploadMode ? "UPLOAD FROM REVIEWED MANIFEST" : "DRY RUN"}`);
   console.log(`Storage Zone: ${zone}`);
   console.log(`Folder: ${prefix}`);
 
-  const allAssets = [];
-  for (const type of ["image", "video", "raw"]) {
-    console.log(`\nReading ${type} assets...`);
-    const assets = await getAllAssets(type);
-    console.log(`${type}: ${assets.length}`);
-    allAssets.push(...assets);
+  let manifest;
+  if (uploadMode) {
+    manifest = await readJson(inventoryPath, null);
+    validateManifest(manifest);
+    console.log(`\nLoaded reviewed manifest: ${inventoryPath}`);
+  } else {
+    const allAssets = [];
+    for (const type of ["image", "video", "raw"]) {
+      console.log(`\nReading ${type} assets...`);
+      const assets = await getAllAssets(type);
+      console.log(`${type}: ${assets.length}`);
+      allAssets.push(...assets);
+    }
+
+    const assets = allAssets.map((asset) => ({
+      ...assetSignature(asset),
+      resourceType: asset.resource_type,
+      format: asset.format ?? "",
+      secureUrl: asset.secure_url,
+      contentType: contentTypeFor({ resourceType: asset.resource_type, format: asset.format ?? "" }),
+    }));
+    const totalBytes = assets.reduce((sum, asset) => sum + asset.bytes, 0);
+    manifest = {
+      generatedAt: new Date().toISOString(),
+      cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+      storageZone: zone,
+      prefix,
+      totalAssets: assets.length,
+      totalBytes,
+      assets,
+    };
+    validateManifest(manifest);
+    await writeJsonAtomic(inventoryPath, manifest);
   }
 
-  const inventory = allAssets.map((asset) => ({
-    ...assetSignature(asset),
-    resourceType: asset.resource_type,
-    format: asset.format ?? "",
-    secureUrl: asset.secure_url,
-    contentType: asset.resource_type === "video"
-      ? `video/${asset.format || "mp4"}`
-      : asset.resource_type === "image"
-        ? `image/${asset.format || "octet-stream"}`
-        : "application/octet-stream",
-  }));
-
-  const totalBytes = allAssets.reduce((sum, asset) => sum + (asset.bytes || 0), 0);
-  await writeJsonAtomic(inventoryPath, {
-    generatedAt: new Date().toISOString(),
-    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
-    storageZone: zone,
-    prefix,
-    totalAssets: allAssets.length,
-    totalBytes,
-    assets: inventory,
-  });
-
   console.log("\n========== INVENTORY ==========");
-  console.log("Total assets:", allAssets.length);
-  console.log("Total size (MiB):", (totalBytes / 1024 / 1024).toFixed(2));
+  console.log("Total assets:", manifest.totalAssets);
+  console.log("Total size (MiB):", (manifest.totalBytes / 1024 / 1024).toFixed(2));
   console.log("Manifest:", inventoryPath);
   console.log("================================");
 
   if (!uploadMode) {
     console.log("\nDRY RUN complete. No files were uploaded.");
-    console.log("After reviewing, run with --upload to transfer files.");
+    console.log("Review the manifest, then run with --upload to transfer these exact entries.");
     return;
   }
 
@@ -236,15 +285,13 @@ async function main() {
   let failed = 0;
   let uploadedBytes = 0;
 
-  for (let index = 0; index < allAssets.length; index++) {
-    const asset = allAssets[index];
-    const signature = assetSignature(asset);
-    const key = signature.key;
-    const previous = state.completed[key];
+  for (let index = 0; index < manifest.assets.length; index++) {
+    const asset = manifest.assets[index];
+    const previous = state.completed[asset.key];
 
-    if (!force && previous?.version === signature.version && previous?.bytes === signature.bytes) {
+    if (!force && previous?.version === asset.version && previous?.bytes === asset.bytes && previous?.storagePath === asset.storagePath) {
       skipped++;
-      console.log(`[${index + 1}/${allAssets.length}] Already completed: ${signature.storagePath}`);
+      console.log(`[${index + 1}/${manifest.assets.length}] Already completed: ${asset.storagePath}`);
       continue;
     }
 
@@ -252,25 +299,25 @@ async function main() {
       const result = await uploadAsset(asset);
       uploaded++;
       uploadedBytes += result.bytes;
-      state.completed[key] = {
-        version: signature.version,
-        bytes: signature.bytes,
+      state.completed[asset.key] = {
+        version: asset.version,
+        bytes: asset.bytes,
         uploadedBytes: result.bytes,
         storagePath: result.storagePath,
         completedAt: new Date().toISOString(),
       };
-      delete state.failed[key];
+      delete state.failed[asset.key];
       await writeJsonAtomic(statePath, state);
-      console.log(`[${index + 1}/${allAssets.length}] Uploaded: ${result.storagePath}`);
+      console.log(`[${index + 1}/${manifest.assets.length}] Uploaded: ${result.storagePath}`);
     } catch (error) {
       failed++;
-      state.failed[key] = {
-        storagePath: signature.storagePath,
+      state.failed[asset.key] = {
+        storagePath: asset.storagePath,
         message: error instanceof Error ? error.message : String(error),
         failedAt: new Date().toISOString(),
       };
       await writeJsonAtomic(statePath, state);
-      console.error(`[FAILED] ${signature.storagePath}: ${state.failed[key].message}`);
+      console.error(`[FAILED] ${asset.storagePath}: ${state.failed[asset.key].message}`);
     }
   }
 
@@ -283,9 +330,8 @@ async function main() {
   console.log("===================================");
 
   if (failed > 0) process.exitCode = 1;
-  else console.log("\nAll assets are recorded as uploaded. Run the CDN verification script before database cutover.");
+  else console.log("\nAll manifest assets are recorded as uploaded. Run the CDN verification script before database cutover.");
 }
-
 main().catch((error) => {
   console.error("\nMigration stopped:", error);
   process.exitCode = 1;
