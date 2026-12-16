@@ -86,7 +86,7 @@ function mapCloudinaryUrl(value, assetsByPath) {
   return asset ? bunnyUrl(asset.storagePath) : null;
 }
 
-const cloudinaryUrlPattern = /https:\/\/res\.cloudinary\.com\/[^\\s"'<>]+/gi;
+const cloudinaryUrlPattern = /https:\/\/res\.cloudinary\.com\/[^\s"'<>]+/gi;
 
 function rewriteString(value, assetsByPath) {
   let matched = 0;
@@ -94,7 +94,7 @@ function rewriteString(value, assetsByPath) {
   let unmapped = 0;
 
   const output = value.replace(cloudinaryUrlPattern, (token) => {
-    const punctuation = token.match(/[),.;]+$/)?.[0] || "";
+    const punctuation = token.match(/[)\]},.;]+$/)?.[0] || "";
     const candidate = punctuation ? token.slice(0, -punctuation.length) : token;
     matched++;
 

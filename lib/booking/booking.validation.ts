@@ -41,43 +41,22 @@ const optionalEmailSchema = z
   .email("Please enter a valid email address.")
   .or(z.literal(""));
 
-const BUNNY_CDN_HOSTNAME =
-  process.env.NEXT_PUBLIC_BUNNY_CDN_HOSTNAME ||
-  "mobile-car-services-media-au.b-cdn.net";
-
-const BUNNY_STORAGE_ZONE =
-  process.env.NEXT_PUBLIC_BUNNY_STORAGE_ZONE ||
-  "mobile-car-services-media-au";
-
-/**
- * Keep accepting existing Cloudinary URLs during the staged cutover.
- * Bunny URLs are restricted to this project's CDN hostname and storage path.
- */
-function isAllowedMediaUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-
-    if (url.protocol !== "https:") return false;
-    if (url.hostname === "res.cloudinary.com") return true;
-
-    return (
-      url.hostname === BUNNY_CDN_HOSTNAME &&
-      url.pathname.startsWith(
-        `/${BUNNY_STORAGE_ZONE}/car-battery-service/`
-      )
-    );
-  } catch {
-    return false;
-  }
-}
-
-const mediaUrlSchema = z
+const supportedMediaUrlSchema = z
   .string()
   .url("Invalid media URL.")
-  .refine(
-    isAllowedMediaUrl,
-    "Only secure Cloudinary or configured Bunny CDN media URLs are allowed."
-  );
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:") return false;
+      if (url.hostname === "res.cloudinary.com") return true;
+      return (
+        url.hostname === "mobile-car-services-media-au.b-cdn.net" &&
+        url.pathname.startsWith("/mobile-car-services-media-au/car-battery-service/")
+      );
+    } catch {
+      return false;
+    }
+  }, "Only approved Cloudinary or Bunny CDN media URLs are allowed.");
 
 /* =========================================
    STEP 1 — VEHICLE
@@ -168,13 +147,13 @@ export const bookingServiceSchema = z.object({
     .default(""),
 
   images: z
-    .array(mediaUrlSchema)
+    .array(supportedMediaUrlSchema)
     .max(5, "Maximum 5 vehicle images are allowed.")
     .default([]),
 
   video: z
     .union([
-      mediaUrlSchema,
+      supportedMediaUrlSchema,
       z.literal(""),
     ])
     .default(""),

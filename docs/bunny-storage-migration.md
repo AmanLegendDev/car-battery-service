@@ -51,5 +51,5 @@ This checks every manifest URL with HEAD and compares its Content-Length with Cl
 - The scripts never delete Cloudinary assets.
 - They never connect to or modify MongoDB.
 - Do not update production database URLs until the upload report has zero failures, CDN verification has zero failures, and a separate MongoDB backup has been taken.
-- Blog HTML embedded image URLs and structured media fields require a separate reviewed database migration.
-- Runtime admin uploads and booking uploads still use Cloudinary until a separate application cutover is implemented and deployed. Do not remove Cloudinary environment variables yet.
+- Blog HTML embedded image URLs and structured media fields are handled by the separate guarded URL migration script.
+- Runtime admin uploads and booking uploads still use Cloudinary in this change. This PR does not silently change the upload provider or remove Cloudinary credentials.
