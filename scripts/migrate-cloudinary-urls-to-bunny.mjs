@@ -10,8 +10,8 @@ for (const key of REQUIRED_ENV) {
 const zone = process.env.BUNNY_STORAGE_ZONE.trim();
 const hostname = process.env.BUNNY_CDN_HOSTNAME
   .trim()
-  .replace(/^https?:\\/\\//i, "")
-  .replace(/\\/+$/, "");
+  .replace(/^https?:\/\//i, "")
+  .replace(/\/+$/, "");
 const prefix = "car-battery-service";
 const manifestPath = resolve(
   process.cwd(),
@@ -43,9 +43,20 @@ function createAssetMap(manifest) {
     if (
       typeof asset.storagePath !== "string" ||
       !asset.storagePath.startsWith(`${prefix}/`) ||
+      asset.storagePath.startsWith("/") ||
+      asset.storagePath.split("/").includes("..") ||
       !asset.secureUrl
     ) {
       throw new Error("Manifest contains an invalid asset entry.");
+    }
+    let sourceUrl;
+    try {
+      sourceUrl = new URL(asset.secureUrl);
+    } catch {
+      throw new Error(`Manifest asset has an invalid source URL: ${asset.storagePath}`);
+    }
+    if (sourceUrl.protocol !== "https:" || sourceUrl.hostname !== "res.cloudinary.com") {
+      throw new Error(`Manifest asset source is not a secure Cloudinary URL: ${asset.storagePath}`);
     }
     if (map.has(asset.storagePath)) {
       throw new Error(`Duplicate manifest storage path: ${asset.storagePath}`);

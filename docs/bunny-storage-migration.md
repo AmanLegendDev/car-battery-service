@@ -46,6 +46,39 @@ node --env-file=.env.local scripts/verify-bunny-migration.mjs
 
 This checks every manifest URL with HEAD and compares its Content-Length with Cloudinary's recorded byte count. If the CDN does not return Content-Length for a file, verification fails safely rather than claiming success.
 
+## 4. MongoDB URL cutover (separate, guarded operation)
+
+The URL cutover uses the reviewed `.migration/bunny-assets.json` manifest. It scans non-system collections recursively, including nested media fields and blog HTML strings. Only Cloudinary URLs that match an exact asset path in the manifest are rewritten.
+
+Add these local-only variables to `.env.local`:
+
+```env
+MONGODB_URI=
+MONGODB_DB=car-battery-service
+BUNNY_STORAGE_ZONE=mobile-car-services-media-au
+BUNNY_CDN_HOSTNAME=mobile-car-services-media-au.b-cdn.net
+```
+
+Run the audit first. This is read-only:
+
+```powershell
+node --env-file=.env.local scripts/migrate-cloudinary-urls-to-bunny.mjs
+```
+
+Review the mapped/unmapped totals. Take a fresh MongoDB Atlas backup and verify the Bunny CDN URLs before applying:
+
+```powershell
+node --env-file=.env.local scripts/migrate-cloudinary-urls-to-bunny.mjs --apply
+```
+
+Before changing documents, the script saves each original field value to a timestamped JSON backup under `.migration/`. Keep this rollback file private. To restore the saved values, pass its exact filename:
+
+```powershell
+node --env-file=.env.local scripts/migrate-cloudinary-urls-to-bunny.mjs --rollback=.migration/<exact-backup-filename>.json
+```
+
+Apply is blocked when any Cloudinary URL occurrence cannot be matched to the reviewed manifest. Never run `--apply` until the dry run reports zero unmapped URLs and you have a fresh database backup.
+
 ## Safety / cutover
 
 - The scripts never delete Cloudinary assets.
