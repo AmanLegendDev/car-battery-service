@@ -66,3 +66,11 @@ node --env-file=.env.local scripts/audit-cloudinary-bunny-url-map.mjs --apply
 ```
 
 The apply run repeats the full scan and Bunny checks, writes the rollback backup, and then updates only the exact fields containing mapped Cloudinary URLs. Cloudinary originals are never deleted. Keep the generated `.migration/` files private; they may contain internal asset URLs and database document identifiers.
+
+If a rollback is required after cutover, use the saved backup:
+
+```powershell
+node --env-file=.env.local scripts/audit-cloudinary-bunny-url-map.mjs --rollback
+```
+
+This restores the original values captured in `.migration/cloudinary-url-cutover-backup.json`. Do not delete that backup until the site and admin media have been checked after cutover.
