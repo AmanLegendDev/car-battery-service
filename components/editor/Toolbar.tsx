@@ -66,8 +66,8 @@ function handleImageUpload(
     return;
   }
 
-  if (file.size > 10 * 1024 * 1024) {
-    window.alert("Image must be 10 MB or smaller.");
+  if (file.size > 4 * 1024 * 1024) {
+    window.alert("Image must be 4 MB or smaller.");
     return;
   }
 
@@ -86,7 +86,6 @@ async function handleConfirmImageUpload() {
   if (!pendingImageFile || !editor) return;
 
   const alt = imageAltText.trim();
-
   if (!alt) {
     window.alert("Please enter descriptive alt text for this image.");
     return;
@@ -95,78 +94,23 @@ async function handleConfirmImageUpload() {
   try {
     setIsUploadingImage(true);
 
-    const cloudName =
-      process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const formData = new FormData();
+    formData.append("file", pendingImageFile);
+    formData.append("folder", "blog-content");
 
-    if (!cloudName) {
-      throw new Error(
-        "Cloudinary cloud name is missing from environment variables."
-      );
-    }
+    const response = await fetch("/api/admin/bunny/upload", {
+      method: "POST",
+      body: formData,
+    });
 
-    const timestamp = Math.floor(Date.now() / 1000);
-    const folder = "car-battery-service/blog-content";
-
-    const signatureResponse = await fetch(
-      "/api/admin/cloudinary/sign",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          paramsToSign: {
-            timestamp,
-            folder,
-          },
-        }),
-      }
-    );
-
-    const signatureData = (await signatureResponse.json()) as {
-      signature?: string;
-      apiKey?: string;
+    const result = (await response.json()) as {
+      success?: boolean;
+      secureUrl?: string;
       message?: string;
     };
 
-    if (
-      !signatureResponse.ok ||
-      !signatureData.signature ||
-      !signatureData.apiKey
-    ) {
-      throw new Error(
-        signatureData.message ||
-          "Could not generate Cloudinary upload signature."
-      );
-    }
-
-    const uploadData = new FormData();
-    uploadData.append("file", pendingImageFile);
-    uploadData.append("api_key", signatureData.apiKey);
-    uploadData.append("timestamp", String(timestamp));
-    uploadData.append("folder", folder);
-    uploadData.append("signature", signatureData.signature);
-
-    const uploadResponse = await fetch(
-      `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
-      {
-        method: "POST",
-        body: uploadData,
-      }
-    );
-
-    const uploadedImage = (await uploadResponse.json()) as {
-      secure_url?: string;
-      error?: {
-        message?: string;
-      };
-    };
-
-    if (!uploadResponse.ok || !uploadedImage.secure_url) {
-      throw new Error(
-        uploadedImage.error?.message ||
-          "Cloudinary image upload failed."
-      );
+    if (!response.ok || !result.success || !result.secureUrl) {
+      throw new Error(result.message || "Bunny image upload failed.");
     }
 
     const position = Math.min(
@@ -180,7 +124,7 @@ async function handleConfirmImageUpload() {
       .insertContentAt(position, {
         type: "image",
         attrs: {
-          src: uploadedImage.secure_url,
+          src: result.secureUrl,
           alt,
         },
       })
@@ -195,11 +139,8 @@ async function handleConfirmImageUpload() {
     setImageAltText("");
   } catch (error) {
     console.error("Blog content image upload:", error);
-
     window.alert(
-      error instanceof Error
-        ? error.message
-        : "Could not upload the image."
+      error instanceof Error ? error.message : "Could not upload the image."
     );
   } finally {
     setIsUploadingImage(false);
