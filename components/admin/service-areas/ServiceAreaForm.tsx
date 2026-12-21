@@ -1061,7 +1061,7 @@ export default function ServiceAreaForm({
                   )
                 }
                 placeholder="Explain the service coverage and useful information customers should know about this area."
-                maxLength={10000}
+                maxLength={30000}
                 rows={8}
                 disabled={isSubmitting}
                 className="w-full resize-y rounded-xl border border-white/[0.10] bg-[#061A2B] px-4 py-3.5 text-sm font-medium leading-6 text-[#F8FAFC] outline-none transition placeholder:text-[#718895] focus:border-[#0D6E91] focus:ring-4 focus:ring-[#0D6E91]/10 disabled:bg-[#061A2B]/70"
@@ -1069,7 +1069,7 @@ export default function ServiceAreaForm({
 
               <Counter
                 value={form.description}
-                max={10000}
+                max={30000}
               />
 
               <FieldError

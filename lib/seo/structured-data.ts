@@ -4,7 +4,44 @@ const SITE_URL = "https://www.mobilecarservices.com.au";
 const BUSINESS_NAME = "Mobile Car Services";
 
 const BUSINESS_DESCRIPTION =
-  "Mobile Car Services provides mobile automotive assistance across Melbourne West, including car battery replacement, battery testing, jump start assistance, starter motor replacement and alternator replacement at your vehicle's location.";
+  "Mobile Car Services is a mobile mechanic for Melbourne's western suburbs and the Geelong side. We come to your home, workplace or roadside for car servicing, battery replacement and testing, jump starts, brakes, pre-purchase inspections, alternator and starter motor repairs, with the price confirmed before work starts.";
+
+/* Cities and suburbs served (kept in sync with published service areas). */
+export const AREAS_SERVED = [
+  "Werribee",
+  "Hoppers Crossing",
+  "Tarneit",
+  "Truganina",
+  "Point Cook",
+  "Williams Landing",
+  "Wyndham Vale",
+  "Manor Lakes",
+  "Mambourin",
+  "Werribee South",
+  "Laverton",
+  "Altona",
+  "Altona Meadows",
+  "Williamstown",
+  "Footscray",
+  "Caroline Springs",
+  "Melton",
+  "Rockbank",
+  "Aintree",
+  "Eynesbury",
+  "Weir Views",
+  "Seabrook",
+  "Little River",
+  "Lara",
+  "Corio",
+  "Geelong",
+] as const;
+
+export function getAreaServedSchema() {
+  return AREAS_SERVED.map((name) => ({
+    "@type": "City",
+    name: `${name} VIC`,
+  }));
+}
 
 const PHONE = "+61 467 037 886";
 
@@ -52,11 +89,46 @@ export function getOrganizationSchema() {
       "@id": `${SITE_URL}/#logo`,
     },
 
-    areaServed: {
-      "@type": "Place",
+    areaServed: getAreaServedSchema(),
 
-      name: "Melbourne West",
-    },
+    priceRange: "$$",
+
+    currenciesAccepted: "AUD",
+
+    paymentAccepted: "Credit Card, Debit Card, Afterpay, Zip Pay, PayPal, Apple Pay, Google Pay",
+
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+
+        opens: "07:00",
+
+        closes: "21:00",
+      },
+    ],
+
+    knowsAbout: [
+      "Mobile mechanic services",
+      "Mobile car servicing and logbook servicing",
+      "Car battery replacement and testing",
+      "Jump start assistance",
+      "Brake pad and rotor replacement",
+      "Pre-purchase car inspections",
+      "Alternator and starter motor replacement",
+      "Engine and electrical diagnostics",
+    ],
+
+    slogan: "We come to you across Melbourne's west",
   };
 }
 

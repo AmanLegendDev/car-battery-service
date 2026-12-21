@@ -17,10 +17,10 @@ const SITE_URL = "https://www.mobilecarservices.com.au";
 const PAGE_URL = `${SITE_URL}/faqs`;
 
 const SEO_TITLE =
-  "Car Battery FAQs | Signs, Testing, Replacement & Jump Starts";
+  "Mobile Mechanic FAQs | Car Service, Batteries & Repairs";
 
 const SEO_DESCRIPTION =
-  "Find answers to common questions about mobile car services in Melbourne West, including battery replacement, battery testing, jump starts and roadside assistance.";
+  "Answers about our mobile mechanic service in Melbourne's west: prices, suburbs covered, car servicing, batteries, jump starts, inspections and payment.";
 
 const OG_IMAGE = `${SITE_URL}/images/seo/og-image.jpg`;
 

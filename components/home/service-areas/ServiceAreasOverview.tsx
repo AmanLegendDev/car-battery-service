@@ -62,6 +62,7 @@ function safeExternalUrl(value: unknown): string | null {
 
 export default async function ServiceAreasOverview() {
   let serviceAreas: HomepageServiceArea[] = [];
+  let allAreas: { name: string; slug: string; postcodes?: string[] }[] = [];
 
   try {
     await connectDB();
@@ -90,6 +91,17 @@ export default async function ServiceAreasOverview() {
       .lean();
 
     serviceAreas = results as unknown as HomepageServiceArea[];
+
+    const everyArea = await ServiceArea.find({
+      status: "active",
+      name: { $type: "string", $ne: "" },
+      slug: { $type: "string", $ne: "" },
+    })
+      .select({ name: 1, slug: 1, postcodes: 1 })
+      .sort({ name: 1 })
+      .lean();
+
+    allAreas = everyArea as unknown as typeof allAreas;
   } catch (error) {
     console.error("Failed to load homepage service areas:", error);
   }
@@ -157,9 +169,11 @@ export default async function ServiceAreasOverview() {
             </h2>
 
             <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-              Explore our published service areas to check listed
-              suburbs, postcodes and local coverage information.
-              Choose an area for more details about services and
+              Our mobile mechanics come to your home, workplace or
+              roadside across Melbourne&apos;s western suburbs, covering the
+              Wyndham, Hobsons Bay, Brimbank, Melton and Maribyrnong
+              council areas, plus Lara, Corio and the Geelong side.
+              Choose your suburb for local services, postcodes and
               availability.
             </p>
           </div>
@@ -440,6 +454,39 @@ export default async function ServiceAreasOverview() {
             );
           })}
         </div>
+
+        {/* Every suburb we cover: crawlable internal links */}
+        {allAreas.length > 0 && (
+          <nav
+            aria-labelledby="all-suburbs-heading"
+            className="mt-12 border-t border-[#061A2B]/10 pt-8"
+          >
+            <h3
+              id="all-suburbs-heading"
+              className="text-lg font-black tracking-[-0.02em] text-[#061A2B] sm:text-xl"
+            >
+              Mobile mechanic in your suburb
+            </h3>
+
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
+              {allAreas.map((area) => {
+                const postcode = cleanStringArray(area.postcodes)[0];
+
+                return (
+                  <li key={area.slug}>
+                    <Link
+                      href={`/service-areas/${encodeURIComponent(area.slug)}`}
+                      className="rounded-sm text-sm font-semibold text-[#0D6E91] underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-[#0D6E91] focus-visible:ring-offset-2"
+                    >
+                      Mobile mechanic {area.name}
+                      {postcode ? ` ${postcode}` : ""}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
 
         {/* All service areas CTA */}
         <div className="mt-10 border-t border-[#061A2B]/10 pt-8">

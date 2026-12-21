@@ -9,6 +9,10 @@ import Service from "@/models/Service";
 import SiteSettings from "@/models/SiteSettings";
 
 import ServiceAreaDetailPage from "@/components/service-areas/detail/ServiceAreaDetailPage";
+import {
+  extractFaqsFromHtml,
+  getFaqPageSchema,
+} from "@/lib/seo/faq-from-html";
 
 interface ServiceAreaPageProps {
   params: Promise<{
@@ -336,7 +340,11 @@ export async function generateMetadata({
   const image = serviceArea.heroImage?.secureUrl;
 
   return {
-    title,
+    // Absolute: the SEO title is already complete, so the layout
+    // template must not append the brand a second time.
+    title: {
+      absolute: title,
+    },
 
     description,
 
@@ -476,10 +484,9 @@ function getServiceAreaStructuredData(
 
       "@id": `${pageUrl}#service`,
 
-      name: `Mobile Car Services in ${serviceArea.name}`,
+      name: `Mobile Mechanic in ${serviceArea.name}`,
 
-      serviceType:
-        "Mobile car battery assistance and automotive services",
+      serviceType: "Mobile mechanic",
 
       description:
         serviceArea.seoDescription ||
@@ -544,10 +551,23 @@ function getServiceAreaStructuredData(
     },
   ];
 
+  const faqSchema = getFaqPageSchema(
+    pageUrl,
+    extractFaqsFromHtml(
+      typeof serviceArea.description === "string"
+        ? serviceArea.description
+        : "",
+    ),
+  );
+
+  const fullGraph: Record<string, unknown>[] = faqSchema
+    ? [...graph, faqSchema]
+    : graph;
+
   return {
     "@context": "https://schema.org",
 
-    "@graph": graph,
+    "@graph": fullGraph,
   };
 }
 

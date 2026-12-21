@@ -252,7 +252,7 @@ const ServiceSchema = new Schema<IService>(
       required: [true, "Service description is required"],
       trim: true,
       minlength: [20, "Description must be at least 20 characters"],
-      maxlength: [10000, "Description cannot exceed 10,000 characters"],
+      maxlength: [30000, "Description cannot exceed 30,000 characters"],
     },
 
     icon: {

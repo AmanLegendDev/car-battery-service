@@ -9,6 +9,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { compressImageForUpload } from "@/lib/media/compressImage";
 
 export interface CloudinaryGalleryAsset {
   publicId: string;
@@ -72,7 +73,8 @@ export default function CloudinaryImageGallery({
 
     setIsUploading(true);
     try {
-      for (const file of selected) {
+      for (const selectedFile of selected) {
+        const file = await compressImageForUpload(selectedFile);
         const formData = new FormData();
         formData.append("file", file);
         formData.append("folder", folder);

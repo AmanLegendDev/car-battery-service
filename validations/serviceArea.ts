@@ -90,7 +90,7 @@ export const createServiceAreaSchema = z
       .string()
       .trim()
       .min(20)
-      .max(10000),
+      .max(30000),
 
     suburbs: stringArray(2, 100, 50).default([]),
 

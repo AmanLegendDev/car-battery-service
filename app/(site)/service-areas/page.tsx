@@ -13,10 +13,10 @@ const SITE_URL = "https://www.mobilecarservices.com.au";
 const PAGE_URL = `${SITE_URL}/service-areas`;
 
 const SEO_TITLE =
-  "Service Areas | Mobile Car Services Western Suburbs";
+  "Mobile Mechanic Service Areas | Melbourne West & Geelong";
 
 const SEO_DESCRIPTION =
-  "We provide mobile car battery replacement, testing and jump starts across Melbourne's western suburbs. Check our service areas and find out if we cover your suburb.";
+  "Mobile mechanic covering Werribee, Tarneit, Truganina, Point Cook, Hoppers Crossing, Melton, Lara and Geelong. Find your suburb and book a service.";
 
 const OG_IMAGE = `${SITE_URL}/images/seo/og-image.jpg`;
 

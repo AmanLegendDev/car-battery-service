@@ -176,7 +176,7 @@ export const createServiceSchema = z
       .string()
       .trim()
       .min(20, "Description must be at least 20 characters")
-      .max(10000, "Description cannot exceed 10,000 characters"),
+      .max(30000, "Description cannot exceed 30,000 characters"),
 
     icon: z
       .string()

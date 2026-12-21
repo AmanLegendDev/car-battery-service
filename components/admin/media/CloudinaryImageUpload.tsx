@@ -2,6 +2,7 @@
 
 import { ImagePlus, Loader2, Trash2, UploadCloud } from "lucide-react";
 import { useRef, useState } from "react";
+import { compressImageForUpload } from "@/lib/media/compressImage";
 
 export interface CloudinaryImageAsset {
   publicId: string;
@@ -38,14 +39,17 @@ export default function CloudinaryImageUpload({
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleFile(file?: File) {
-    if (!file) return;
+  async function handleFile(selectedFile?: File) {
+    if (!selectedFile) return;
     setError("");
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
+    if (!ALLOWED_TYPES.includes(selectedFile.type)) {
       setError("Only JPG, PNG, WebP and AVIF images are allowed.");
       return;
     }
+
+    const file = await compressImageForUpload(selectedFile);
+
     if (file.size > MAX_IMAGE_SIZE) {
       setError("Image size must not exceed 4 MB.");
       return;

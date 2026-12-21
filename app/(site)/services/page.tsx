@@ -14,10 +14,10 @@ const SITE_URL = "https://www.mobilecarservices.com.au";
 const PAGE_URL = `${SITE_URL}/services`;
 
 const SEO_TITLE =
-  "Mobile Car Services | Replacement, Testing & Jump Starts";
+  "Mobile Mechanic Services Melbourne West | Mobile Car Services";
 
 const SEO_DESCRIPTION =
-  "Battery replacement, battery testing, jump starts, starter motor and alternator replacement – all done on-site at your vehicle in Melbourne's west.";
+  "Mobile mechanic services at your home or work in Melbourne's west: car servicing, batteries, brakes, jump starts, inspections and repairs. Upfront prices.";
 
 const OG_IMAGE = `${SITE_URL}/images/seo/service-og.jpg`;
 
