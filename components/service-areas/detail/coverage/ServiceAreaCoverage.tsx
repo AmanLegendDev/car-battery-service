@@ -7,6 +7,11 @@ import {
 } from "lucide-react";
 import sanitizeHtml from "sanitize-html";
 
+import {
+  buildAnchorAttribs,
+  linkifyPhoneNumbers,
+} from "@/lib/blog/linkHelpers";
+
 import type { ServiceAreaDetailData } from "../ServiceAreaDetailPage";
 
 interface ServiceAreaCoverageProps {
@@ -14,7 +19,7 @@ interface ServiceAreaCoverageProps {
 }
 
 function sanitizeDescription(html: string): string {
-  return sanitizeHtml(html, {
+  const sanitized = sanitizeHtml(html, {
     allowedTags: [
       "p",
       "br",
@@ -58,20 +63,21 @@ function sanitizeDescription(html: string): string {
       th: ["colspan", "rowspan", "scope"],
       td: ["colspan", "rowspan"],
     },
-    allowedSchemes: ["http", "https", "mailto"],
+    allowedSchemes: ["http", "https", "mailto", "tel"],
     transformTags: {
       a: (_tagName, attribs) => ({
         tagName: "a",
-        attribs: {
+        attribs: buildAnchorAttribs({
           href: attribs.href || "",
           title: attribs.title || "",
-          target: "_blank",
-          rel: "noopener noreferrer",
-        },
+          ...(attribs.target ? { target: attribs.target } : {}),
+        }),
       }),
     },
     disallowedTagsMode: "discard",
   }).trim();
+
+  return linkifyPhoneNumbers(sanitized);
 }
 
 function normalizeList(values: unknown[]): string[] {
