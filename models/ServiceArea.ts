@@ -132,7 +132,7 @@ const serviceAreaSchema = new Schema<IServiceArea>(
       required: true,
       trim: true,
       minlength: 20,
-      maxlength: 10000,
+      maxlength: 30000,
     },
 
     suburbs: {
