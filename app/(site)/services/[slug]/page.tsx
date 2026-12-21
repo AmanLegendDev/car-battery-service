@@ -8,6 +8,12 @@ import Service from "@/models/Service";
 
 import ServiceDetailPage from "@/components/services/detail/ServiceDetailPage";
 
+import {
+  extractFaqsFromHtml,
+  getFaqPageSchema,
+} from "@/lib/seo/faq-from-html";
+import { getAreaServedSchema } from "@/lib/seo/structured-data";
+
 export const dynamic = "force-dynamic";
 
 interface ServicePageProps {
@@ -222,6 +228,46 @@ export async function generateMetadata({
    SERVICE STRUCTURED DATA
 ============================================================ */
 
+function getServiceOffer(
+  pricing: unknown,
+  url: string,
+) {
+  if (!pricing || typeof pricing !== "object") return null;
+
+  const { amount, currency } = pricing as {
+    amount?: unknown;
+    currency?: unknown;
+  };
+
+  if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
+    return null;
+  }
+
+  return {
+    "@type": "Offer",
+
+    url,
+
+    priceCurrency:
+      typeof currency === "string" && currency.trim()
+        ? currency.trim()
+        : "AUD",
+
+    priceSpecification: {
+      "@type": "PriceSpecification",
+
+      minPrice: amount,
+
+      priceCurrency:
+        typeof currency === "string" && currency.trim()
+          ? currency.trim()
+          : "AUD",
+    },
+
+    availability: "https://schema.org/InStock",
+  };
+}
+
 function getServiceStructuredData(
   service: NonNullable<
     Awaited<ReturnType<typeof getServiceBySlug>>
@@ -290,12 +336,31 @@ function getServiceStructuredData(
         }
       : {}),
 
-    areaServed: {
-      "@type": "Place",
+    areaServed: getAreaServedSchema(),
 
-      name: "Melbourne West",
-    },
+    ...(getServiceOffer(service.pricing, seo.canonicalUrl)
+      ? {
+          offers: getServiceOffer(service.pricing, seo.canonicalUrl),
+        }
+      : {}),
   });
+
+  /* ----------------------------------------------------------
+     FAQ (from the visible FAQ section of the description)
+  ---------------------------------------------------------- */
+
+  const faqSchema = getFaqPageSchema(
+    seo.canonicalUrl,
+    extractFaqsFromHtml(
+      typeof service.description === "string"
+        ? service.description
+        : "",
+    ),
+  );
+
+  if (faqSchema) {
+    graph.push(faqSchema);
+  }
 
   /* ----------------------------------------------------------
      WEB PAGE

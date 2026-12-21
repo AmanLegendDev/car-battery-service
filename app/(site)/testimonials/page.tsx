@@ -142,12 +142,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const region = business.primaryServiceRegion;
 
   const title = region
-    ? `Customer Experiences | ${business.businessName} | ${region}`
-    : `Customer Experiences | ${business.businessName}`;
+    ? `Mobile Mechanic Reviews ${region} | ${business.businessName}`
+    : `Mobile Mechanic Reviews | ${business.businessName}`;
 
   const description = region
-    ? `Read customer feedback about ${business.businessName} and its mobile automotive services, including battery assistance in ${region}.`
-    : `Read customer feedback about ${business.businessName} and its mobile automotive services.`;
+    ? `Read real customer reviews of ${business.businessName}, the mobile mechanic for car servicing, batteries, brakes and repairs at home or work in ${region}.`
+    : `Read real customer reviews of ${business.businessName}, the mobile mechanic for car servicing, batteries, brakes and repairs at home or work.`;
 
   return {
     title: {

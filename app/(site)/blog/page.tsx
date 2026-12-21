@@ -18,10 +18,10 @@ const SITE_URL = "https://www.mobilecarservices.com.au";
 const POSTS_PER_PAGE = 6;
 
 const SEO_TITLE =
-  "Car Battery Tips & Guides | Mobile Car Services Blog";
+  "Car Repair & Maintenance Guides | Mobile Car Services Blog";
 
 const SEO_DESCRIPTION =
-  "Practical car battery tips and guides covering battery replacement, battery testing, jump starts, starter motors and alternators in Melbourne West.";
+  "Practical guides from a Melbourne West mobile mechanic: batteries, brakes, servicing, warning lights, engine problems, repair costs and when to get help.";
 
 const OG_IMAGE = `${SITE_URL}/images/seo/blog-og.jpg`;
 

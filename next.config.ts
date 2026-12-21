@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   // Keep production file tracing inside this project.
   outputFileTracingRoot: projectRoot,
 
+  // Inline Tailwind CSS in the HTML so the first paint is not blocked
+  // by a separate stylesheet request (PageSpeed: render-blocking requests).
+  experimental: {
+    inlineCss: true,
+  },
+
   images: {
     unoptimized: true,
     remotePatterns: [

@@ -36,6 +36,7 @@ import {
   Plus,
     Loader2,
 } from "lucide-react";
+import { compressImageForUpload } from "@/lib/media/compressImage";
 
 interface Props {
   editor: Editor | null;
@@ -95,7 +96,10 @@ async function handleConfirmImageUpload() {
     setIsUploadingImage(true);
 
     const formData = new FormData();
-    formData.append("file", pendingImageFile);
+    formData.append(
+      "file",
+      await compressImageForUpload(pendingImageFile),
+    );
     formData.append("folder", "blog-content");
 
     const response = await fetch("/api/admin/bunny/upload", {
