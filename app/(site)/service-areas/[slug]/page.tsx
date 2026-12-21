@@ -340,7 +340,11 @@ export async function generateMetadata({
   const image = serviceArea.heroImage?.secureUrl;
 
   return {
-    title,
+    // Absolute: the SEO title is already complete, so the layout
+    // template must not append the brand a second time.
+    title: {
+      absolute: title,
+    },
 
     description,
 

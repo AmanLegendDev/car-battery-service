@@ -152,7 +152,11 @@ export async function generateMetadata({
   const seo = getServiceSEO(service);
 
   return {
-    title: seo.title,
+    // Absolute: the SEO title is already complete (the fallback includes
+    // the brand), so the layout template must not append it again.
+    title: {
+      absolute: seo.title,
+    },
 
     description: seo.description,
 
