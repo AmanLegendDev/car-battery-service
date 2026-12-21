@@ -6,6 +6,7 @@ import {
   SERVICE_HERO_DEFAULT_CTA,
   SERVICE_HERO_SECONDARY_CTA,
 } from "./serviceHeroData";
+import { linkifyPhoneNumbers } from "@/lib/blog/linkHelpers";
 
 interface ServiceHeroContentProps {
   title: string;
@@ -148,7 +149,7 @@ export default function ServiceHeroContent({
               {/* Only render HTML that has been sanitised server-side. */}
               <div
                 dangerouslySetInnerHTML={{
-                  __html: description!.trim(),
+                  __html: linkifyPhoneNumbers(description!.trim()),
                 }}
               />
             </div>

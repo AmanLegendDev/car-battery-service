@@ -3,6 +3,8 @@ import "server-only";
 
 import sanitizeHtml from "sanitize-html";
 
+import { buildAnchorAttribs } from "@/lib/blog/linkHelpers";
+
 export function sanitizeBlogHtml(
   html: string
 ): string {
@@ -121,6 +123,7 @@ export function sanitizeBlogHtml(
       "http",
       "https",
       "mailto",
+      "tel",
     ],
 
     allowedSchemesByTag: {
@@ -136,12 +139,7 @@ export function sanitizeBlogHtml(
         attribs
       ) => ({
         tagName: "a",
-        attribs: {
-          ...attribs,
-          href: attribs.href || "",
-          target: "_blank",
-          rel: "noopener noreferrer",
-        },
+        attribs: buildAnchorAttribs(attribs),
       }),
     },
 

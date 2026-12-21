@@ -2,6 +2,11 @@ import sanitizeHtml from "sanitize-html";
 
 import BlogArticleToc from "./BlogArticleToc";
 
+import {
+  buildAnchorAttribs,
+  linkifyPhoneNumbers,
+} from "@/lib/blog/linkHelpers";
+
 interface TocItem {
   id: string;
   label: string;
@@ -132,6 +137,7 @@ function prepareArticle(content: string) {
       "http",
       "https",
       "mailto",
+      "tel",
     ],
 
     allowedSchemesByTag: {
@@ -139,19 +145,10 @@ function prepareArticle(content: string) {
     },
 
     transformTags: {
-      a: (tagName, attribs) => {
-        const href = attribs.href || "";
-
-        return {
-          tagName,
-          attribs: {
-            ...attribs,
-            href,
-            target: "_blank",
-            rel: "noopener noreferrer",
-          },
-        };
-      },
+      a: (tagName, attribs) => ({
+        tagName,
+        attribs: buildAnchorAttribs(attribs),
+      }),
     },
   });
 
@@ -162,7 +159,7 @@ function prepareArticle(content: string) {
   const usedIds = new Map<string, number>();
   const toc: TocItem[] = [];
 
-  const html = sanitized.replace(
+  const html = linkifyPhoneNumbers(sanitized).replace(
     /<(h2|h3)([^>]*)>([\s\S]*?)<\/\1>/gi,
     (
       fullMatch,
