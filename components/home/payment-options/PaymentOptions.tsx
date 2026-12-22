@@ -1,7 +1,4 @@
-"use client";
-
 import { CreditCard, ShieldCheck, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
 
 import PaymentOptionCard from "./PaymentOptionCard";
 import {
@@ -49,14 +46,7 @@ export default function PaymentOptions() {
         {/* =========================================================
             HEADER
         ========================================================== */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{
-            duration: 0.6,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <div
           className="mx-auto max-w-3xl text-center"
         >
           {/* Eyebrow */}
@@ -103,26 +93,18 @@ export default function PaymentOptions() {
             <span className="text-white/20">•</span>
             Flexible
           </div>
-        </motion.div>
+        </div>
 
         {/* =========================================================
             PAYMENT GROUPS
         ========================================================== */}
         <div className="mx-auto mt-12 max-w-6xl space-y-11 lg:mt-14 lg:space-y-12">
-          {PAYMENT_CATEGORIES.map((category, categoryIndex) => {
+          {PAYMENT_CATEGORIES.map((category) => {
             const options = getOptionsByCategory(category.title);
 
             return (
-              <motion.div
+              <div
                 key={category.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{
-                  duration: 0.55,
-                  delay: categoryIndex * 0.07,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
               >
                 {/* Category heading */}
                 <div className="mb-4 flex items-center gap-4">
@@ -156,7 +138,7 @@ export default function PaymentOptions() {
                     />
                   ))}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -164,15 +146,7 @@ export default function PaymentOptions() {
         {/* =========================================================
             ACCEPTED ALL PAYMENTS BANNER
         ========================================================== */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: 0.55,
-            delay: 0.12,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <div
           className="relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-[22px] border border-[#FFD400]/10 bg-gradient-to-r from-[#08263D]/90 via-[#08263D]/70 to-[#08263D]/90]"
         >
           {/* Banner glow */}
@@ -221,7 +195,7 @@ export default function PaymentOptions() {
               <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Bottom spacing / divider */}
         <div

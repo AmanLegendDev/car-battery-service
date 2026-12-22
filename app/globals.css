@@ -24,3 +24,57 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* =========================================================
+   LIGHTWEIGHT CSS ANIMATIONS
+   Replace framer-motion on the homepage, navbar and footer so the
+   animation library is not shipped with every public page.
+========================================================= */
+
+@keyframes mcs-logo-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-1.5deg); }
+  75% { transform: translateY(3px) rotate(1.5deg); }
+}
+
+@keyframes mcs-logo-glow {
+  0%, 100% { opacity: 0.35; transform: scale(0.95); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes mcs-logo-spin {
+  0% { transform: rotateY(0deg); }
+  24% { transform: rotateY(360deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes mcs-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mcs-logo-float {
+  animation: mcs-logo-float 4s ease-in-out infinite;
+}
+
+.mcs-logo-glow {
+  animation: mcs-logo-glow 3s ease-in-out infinite;
+}
+
+.mcs-logo-spin {
+  animation: mcs-logo-spin 5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.mcs-fade-up {
+  animation: mcs-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcs-logo-float,
+  .mcs-logo-glow,
+  .mcs-logo-spin,
+  .mcs-fade-up {
+    animation: none;
+  }
+}
