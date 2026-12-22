@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { Wrench } from "lucide-react";
 
 interface FooterAnimatedLogoProps {
@@ -17,53 +16,26 @@ export default function FooterAnimatedLogo({
   businessName,
   logo,
 }: FooterAnimatedLogoProps) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <Link
       href="/"
       aria-label={`${businessName} home`}
       className="group relative z-10 -my-2.5 flex h-[84px] w-[84px] shrink-0 items-center justify-center overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-[#FFD400] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061A2B]"
     >
-      <motion.span
-        className="relative flex h-[82px] w-[82px] items-center justify-center [perspective:700px]"
-        animate={
-          reduceMotion
-            ? undefined
-            : {
-                y: [0, -4, 0, 3, 0],
-                rotateZ: [0, -1.5, 0, 1.5, 0],
-              }
-        }
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        whileHover={reduceMotion ? undefined : { scale: 1.08, y: -5 }}
+      <span
+        className="relative flex h-[82px] w-[82px] items-center justify-center [perspective:700px] mcs-logo-float transition-transform duration-300 group-hover:scale-[1.08]"
       >
-        <motion.span
+        <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-full bg-sky-400/25 blur-xl"
-          animate={
-            reduceMotion
-              ? undefined
-              : { opacity: [0.3, 0.8, 0.3], scale: [0.9, 1.1, 0.9] }
-          }
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-2 rounded-full bg-sky-400/25 blur-xl mcs-logo-glow"
         />
 
-        <motion.span
-          className="relative flex h-[78px] w-[78px] items-center justify-center"
+        <span
+          className="relative flex h-[78px] w-[78px] items-center justify-center mcs-logo-spin"
           style={{
             transformStyle: "preserve-3d",
             filter:
               "drop-shadow(0 5px 4px rgba(0,0,0,0.45)) drop-shadow(0 0 9px rgba(14,165,233,0.22))",
-          }}
-          animate={reduceMotion ? undefined : { rotateY: [0, 360] }}
-          transition={{
-            rotateY: {
-              duration: 1.2,
-              repeat: Infinity,
-              repeatDelay: 3.8,
-              ease: "easeInOut",
-            },
           }}
         >
           {logo?.secureUrl ? (
@@ -82,8 +54,8 @@ export default function FooterAnimatedLogo({
               strokeWidth={2}
             />
           )}
-        </motion.span>
-      </motion.span>
+        </span>
+      </span>
     </Link>
   );
 }

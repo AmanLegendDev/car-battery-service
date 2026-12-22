@@ -1,7 +1,4 @@
 
-"use client";
-
-import { motion, type Variants } from "framer-motion";
 import {
   ArrowRight,
   CalendarCheck,
@@ -26,22 +23,8 @@ interface HeroContentProps {
   settings: HeroSettings | null;
 }
 
-// Only secondary elements animate.
+// Only secondary elements animate (CSS, no JavaScript).
 // Important LCP text stays visible from the first render.
-const secondaryVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 10,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.45,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
 
 export default function HeroContent({
   settings,
@@ -94,11 +77,8 @@ export default function HeroContent({
       </p>
 
       {/* CTA BUTTONS */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={secondaryVariants}
-        className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center"
+      <div
+        className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center mcs-fade-up"
       >
         <Link
           href="/book-service"
@@ -125,14 +105,11 @@ export default function HeroContent({
             className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
           />
         </a>
-      </motion.div>
+      </div>
 
       {/* PAYMENT TRUST SIGNAL */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={secondaryVariants}
-        className="mt-4 sm:mt-5"
+      <div
+        className="mt-4 sm:mt-5 mcs-fade-up"
       >
         <div className="inline-flex max-w-full items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#08263D]/55 px-3.5 py-2.5 shadow-[0_10px_35px_rgba(0,0,0,0.14)] backdrop-blur-md sm:px-4 sm:py-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FFD400]/15 bg-[#FFD400]/[0.07] text-[#FFD400]">
@@ -164,14 +141,11 @@ export default function HeroContent({
             </p>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* PHONE DETAIL */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={secondaryVariants}
-        className="mt-5 flex items-center sm:mt-6"
+      <div
+        className="mt-5 flex items-center sm:mt-6 mcs-fade-up"
       >
         <div className="relative flex items-center">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#08263D]/55 shadow-[0_8px_25px_rgba(0,0,0,0.16)] backdrop-blur-md">
@@ -194,7 +168,7 @@ export default function HeroContent({
             {phoneNumber}
           </a>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

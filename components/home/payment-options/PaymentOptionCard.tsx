@@ -1,7 +1,4 @@
-"use client";
-
 import { Check, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
 
 import type { PaymentOption } from "./paymentOptionsData";
 
@@ -12,24 +9,14 @@ interface PaymentOptionCardProps {
 
 export default function PaymentOptionCard({
   option,
-  index,
 }: PaymentOptionCardProps) {
   const Icon = option.icon;
 
   const isYellow = option.accent === "yellow";
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.045,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      whileHover={{ y: -5 }}
-      className="group relative h-full"
+    <article
+      className="group relative h-full transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {/* Outer glow */}
       <div
@@ -145,6 +132,6 @@ export default function PaymentOptionCard({
           </div>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

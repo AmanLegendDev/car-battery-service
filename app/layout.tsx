@@ -195,16 +195,16 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        {/* Cloudinary Connection Optimization */}
+        {/* Media CDN connection optimisation (Bunny CDN hosts all CMS images) */}
 
         <link
           rel="preconnect"
-          href="https://res.cloudinary.com"
+          href="https://mobile-car-services-media-au.b-cdn.net"
         />
 
         <link
           rel="dns-prefetch"
-          href="https://res.cloudinary.com"
+          href="https://mobile-car-services-media-au.b-cdn.net"
         />
       </head>
 
