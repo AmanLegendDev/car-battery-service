@@ -13,6 +13,7 @@ import { connectDB } from "@/lib/db";
 import Service from "@/models/Service";
 import SiteSettings from "@/models/SiteSettings";
 import FooterAnimatedLogo from "./FooterAnimatedLogo";
+import LazyMapEmbed from "@/components/shared/LazyMapEmbed";
 
 interface FooterMedia {
   secureUrl: string;
@@ -694,16 +695,12 @@ export default async function Footer() {
             </div>
 
             <div className="overflow-hidden rounded-[22px] border border-white/[0.10] bg-white/[0.03] p-2 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-              <iframe
+              <LazyMapEmbed
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d201646.21624291534!2d144.7159934!3d-37.84339055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xac8724c886e17625%3A0xe64e762c466fe247!2sMobile%20Car%20Services!5e0!3m2!1sen!2sin!4v1793719977940!5m2!1sen!2sin"
                 title="Mobile Car Services Google Maps Location"
-                width="600"
-                height="450"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="aspect-video w-full rounded-[16px]"
+                label="Show map"
+                className="aspect-video rounded-[16px]"
+                iframeClassName="aspect-video w-full rounded-[16px]"
               />
             </div>
           </div>

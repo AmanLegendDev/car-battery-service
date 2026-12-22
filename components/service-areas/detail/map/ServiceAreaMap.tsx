@@ -4,6 +4,8 @@ import {
   MapPin,
 } from "lucide-react";
 
+import LazyMapEmbed from "@/components/shared/LazyMapEmbed";
+
 interface ServiceAreaMapProps {
   serviceAreaName: string;
   mapUrl: string;
@@ -70,14 +72,16 @@ export default function ServiceAreaMap({
 
           {/* Map */}
           <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] border border-[#061A2B]/10 bg-[#E9EEF1] sm:min-h-[520px]">
-            <iframe
-              src={mapUrl}
-              title={`${serviceAreaName} location map`}
-              className="absolute inset-0 h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <div className="absolute inset-0">
+              <LazyMapEmbed
+                src={mapUrl}
+                title={`${serviceAreaName} location map`}
+                label={`Show ${serviceAreaName} map`}
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full"
+                iframeClassName="h-full w-full border-0"
+              />
+            </div>
 
             {/* Floating label */}
             <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-3 rounded-full border border-white/20 bg-[#061A2B]/75 px-4 py-2.5 text-white shadow-lg backdrop-blur-md sm:left-7 sm:top-7">
