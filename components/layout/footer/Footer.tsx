@@ -294,7 +294,7 @@ export default async function Footer() {
   ].filter((item) => isExternalUrl(item.url));
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#061A2B] text-[#F8FAFC]">
+    <footer className="relative isolate overflow-hidden bg-[#061A2B] pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-[#F8FAFC] sm:pb-0">
       {/* Background atmosphere */}
       <div
         aria-hidden="true"
