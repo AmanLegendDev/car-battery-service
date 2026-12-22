@@ -1,6 +1,8 @@
 
 import { Phone, ArrowUpRight } from "lucide-react";
 
+import BusinessStatusLabel from "./BusinessStatusLabel";
+
 import { connectDB } from "@/lib/db";
 import SiteSettings from "@/models/SiteSettings";
 
@@ -42,36 +44,6 @@ async function getFloatingCallSettings(): Promise<FloatingCallSettings> {
   }
 }
 
-function getMelbourneBusinessStatus() {
-  const parts = new Intl.DateTimeFormat("en-AU", {
-    timeZone: "Australia/Melbourne",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date());
-
-  const weekday = parts.find((part) => part.type === "weekday")?.value;
-  const hour = Number(
-    parts.find((part) => part.type === "hour")?.value
-  );
-  const minute = Number(
-    parts.find((part) => part.type === "minute")?.value
-  );
-
-  const currentMinutes = hour * 60 + minute;
-
-  const isOpen =
-    weekday !== undefined &&
-    currentMinutes >= 8 * 60 &&
-    currentMinutes < 21 * 60;
-
-  return {
-    isOpen,
-    label: isOpen ? "Open Now" : "Hours: 7 AM – 9 PM",
-  };
-}
-
 function phoneHref(phone: string) {
   const normalized = phone.replace(/[^\d+]/g, "");
 
@@ -84,7 +56,6 @@ function phoneHref(phone: string) {
 export default async function FloatingCallButton() {
   const settings = await getFloatingCallSettings();
 
-  const businessStatus = getMelbourneBusinessStatus();
   const href = phoneHref(settings.primaryCallNumber);
 
   if (!href) return null;
@@ -93,7 +64,7 @@ export default async function FloatingCallButton() {
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:px-0 sm:pb-0">
       <a
         href={href}
-        aria-label={`Call ${settings.phone || "Mobile Car Services"}. Business hours Monday to Sunday, 7 AM to 9 PM Melbourne time.`}
+        aria-label={`Call ${settings.phone || "Mobile Car Services"}. Open 7 days, 7 AM to 9 PM Melbourne time.`}
         className="
           pointer-events-auto
           group
@@ -193,9 +164,7 @@ export default async function FloatingCallButton() {
 
         {/* Desktop text */}
         <span className="hidden pr-0.5 sm:block">
-          <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#061A2B]/55">
-            {businessStatus.label}
-          </span>
+          <BusinessStatusLabel className="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#061A2B]/80" />
 
           <span className="mt-0.5 block text-sm font-bold leading-none">
             Call Now
