@@ -16,7 +16,7 @@ const SEO_TITLE =
   "Privacy Policy | Mobile Car Services";
 
 const SEO_DESCRIPTION =
-  "Read the Privacy Policy for Mobile Car Services, including how personal information is collected, used and handled when using our website or requesting mobile car services.";
+  "How Mobile Car Services collects, uses and protects your personal information when you use our website or book a mobile mechanic.";
 
 const OG_IMAGE = `${SITE_URL}/images/seo/og-image.jpg`;
 

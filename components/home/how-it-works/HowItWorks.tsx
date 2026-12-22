@@ -109,7 +109,7 @@ export default async function HowItWorks() {
               </span>
             </div>
 
-            <p className="mt-4 max-w-xs text-sm font-semibold leading-6 text-slate-400 sm:mt-5">
+            <p className="mt-4 max-w-xs text-sm font-semibold leading-6 text-slate-600 sm:mt-5">
               A simple process to help you understand your options
               and arrange the service you need.
             </p>
@@ -177,7 +177,7 @@ export default async function HowItWorks() {
                     <div className="pl-12 lg:pl-0">
                       {/* Step number and icon */}
                       <div className="flex items-start justify-between">
-                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-slate-400">
+                        <span className="font-mono text-xs font-bold tracking-[0.2em] text-slate-600">
                           {step.number}
                         </span>
 
@@ -218,7 +218,7 @@ export default async function HowItWorks() {
                           className="h-px w-10 bg-[#061A2B]/10"
                         />
 
-                        <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-400 sm:tracking-[0.16em]">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-slate-600 sm:tracking-[0.16em]">
                           Step {index + 1} of {PROCESS_STEPS.length}
                         </span>
                       </div>

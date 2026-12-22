@@ -369,6 +369,13 @@ export async function generateMetadata({
     post.ogTitle ||
     post.title;
 
+  // Keep the full <title> within ~70 characters: add the brand only when it fits.
+  const BRAND_SUFFIX = " | Mobile Car Services";
+  const pageTitle =
+    title.length + BRAND_SUFFIX.length <= 70
+      ? `${title}${BRAND_SUFFIX}`
+      : title;
+
   const description =
     post.seoDescription ||
     post.ogDescription ||
@@ -402,7 +409,9 @@ export async function generateMetadata({
     post.title;
 
   return {
-    title,
+    title: {
+      absolute: pageTitle,
+    },
 
     description,
 

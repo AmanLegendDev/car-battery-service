@@ -28,7 +28,7 @@ export default function MobileMenu({
   triggerRef,
   
 }: MobileMenuProps) {
-  const dialogRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export default function MobileMenu({
       />
 
       {/* Drawer */}
-      <aside
+      <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
@@ -172,7 +172,7 @@ export default function MobileMenu({
             Automotive Care &amp; Repairs
           </p>
         </div>
-      </aside>
+      </div>
     </div>
   );
 }

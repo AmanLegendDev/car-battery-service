@@ -161,7 +161,7 @@ export default async function ServicesOverview() {
               </span>
             </div>
 
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 sm:mt-5 sm:text-sm sm:tracking-[0.16em]">
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 sm:mt-5 sm:text-sm sm:tracking-[0.16em]">
               Automotive care and assistance
             </p>
           </div>
@@ -213,7 +213,7 @@ export default async function ServicesOverview() {
                 >
                   {/* Service number */}
                   <div className="hidden border-r border-[#061A2B]/10 py-10 lg:flex lg:items-start lg:justify-start">
-                    <span className="font-mono text-xs font-bold tracking-[0.18em] text-slate-400">
+                    <span className="font-mono text-xs font-bold tracking-[0.18em] text-slate-600">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
@@ -259,7 +259,7 @@ export default async function ServicesOverview() {
                   {/* Service information */}
                   <div className="flex min-w-0 flex-col justify-center py-7 sm:py-8 lg:py-10 lg:pr-7 xl:pr-10">
                     <div className="mb-3 flex items-center gap-3 lg:hidden">
-                      <span className="font-mono text-xs font-bold tracking-[0.18em] text-slate-400">
+                      <span className="font-mono text-xs font-bold tracking-[0.18em] text-slate-600">
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
@@ -301,7 +301,7 @@ export default async function ServicesOverview() {
                       </div>
 
                       <div className="min-w-0">
-                        <p className="text-[9px] font-bold uppercase tracking-[0.17em] text-slate-400">
+                        <p className="text-[9px] font-bold uppercase tracking-[0.17em] text-slate-600">
                           {price.type === "fixed"
                             ? "Fixed Service Price"
                             : price.type === "from"
@@ -342,7 +342,7 @@ export default async function ServicesOverview() {
                   {/* Service details */}
                   <div className="flex min-w-0 flex-col justify-between border-t border-[#061A2B]/10 py-6 sm:py-7 lg:border-l lg:border-t-0 lg:py-10 lg:pl-6 xl:pl-8">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
                         Service Details
                       </p>
 

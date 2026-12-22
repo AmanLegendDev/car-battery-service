@@ -18,7 +18,7 @@ const SEO_TITLE =
   "About Mobile Car Services | Melbourne West";
 
 const SEO_DESCRIPTION =
-  "Learn about Mobile Car Services and our mobile automotive assistance across Melbourne's west, including car servicing, battery replacement, repairs and roadside support.";
+  "About Mobile Car Services, the mobile mechanic for Melbourne's west and Geelong: car servicing, batteries, brakes and repairs at your home or work.";
 
 const OG_IMAGE = "/images/seo/og-image.jpg";
 
