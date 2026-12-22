@@ -17,7 +17,7 @@ const SEO_TITLE =
   "Terms & Conditions | Mobile Car Services";
 
 const SEO_DESCRIPTION =
-  "Read the terms and conditions governing your use of the Mobile Car Services website, service enquiries, booking requests and mobile automotive services across Melbourne West.";
+  "Terms and conditions for using the Mobile Car Services website, making enquiries and booking our mobile mechanic services in Melbourne West.";
 
 const OG_IMAGE = `${SITE_URL}/images/seo/og-image.jpg`;
 

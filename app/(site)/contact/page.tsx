@@ -17,7 +17,7 @@ const SEO_TITLE =
   "Contact Mobile Car Services | Melbourne West";
 
 const SEO_DESCRIPTION =
-  "Contact Mobile Car Services for mobile car servicing, battery replacement and automotive assistance in Melbourne West. Call, message us on WhatsApp or request a service online.";
+  "Contact Mobile Car Services for a mobile mechanic in Melbourne West. Call 0467 037 886, message on WhatsApp or book online. 7am–9pm, 7 days.";
 
 const OG_IMAGE = `${SITE_URL}/images/seo/og-image.jpg`;
 

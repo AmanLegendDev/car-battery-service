@@ -26,7 +26,7 @@ const HOME_TITLE =
   "Mobile Mechanic Melbourne West | Mobile Car Services";
 
 const HOME_DESCRIPTION =
-  "Need a mobile mechanic in Melbourne's west? Explore mobile car servicing, repairs, battery replacement and roadside assistance. Contact Mobile Car Services to arrange an appointment.";
+  "Mobile mechanic in Melbourne's west. Car servicing, battery replacement, brakes, jump starts and repairs at your home or work. 7am–9pm, 7 days.";
 
 const HOME_OG_IMAGE = "/images/seo/og-image.jpg";
 
