@@ -112,7 +112,7 @@ export default async function FinalCTA() {
             </span>
           </div>
 
-          <span className="hidden max-w-[45%] truncate font-mono text-[9px] tracking-[0.2em] text-[#A8BBC8]/50 sm:block">
+          <span className="hidden max-w-[45%] truncate font-mono text-[9px] tracking-[0.2em] text-[#A8BBC8] sm:block">
             {settings.businessName.toUpperCase()}
           </span>
         </div>
@@ -256,7 +256,7 @@ export default async function FinalCTA() {
             )}
           </div>
 
-          <span className="font-mono text-[9px] tracking-[0.16em] text-[#A8BBC8]/45">
+          <span className="font-mono text-[9px] tracking-[0.16em] text-[#A8BBC8]">
             {settings.businessName}
           </span>
         </div>

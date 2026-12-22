@@ -213,7 +213,7 @@ function FeaturedTestimonial({
         {/* Quote content */}
         <div className="p-7 sm:p-9 lg:p-11">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#A8BBC8]/50">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-[#A8BBC8]">
               01
             </span>
 
@@ -258,7 +258,7 @@ function SmallTestimonial({
   return (
     <article className="rounded-[1.5rem] border border-white/10 bg-[#061A2B] p-6 sm:p-7">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] tracking-[0.2em] text-[#A8BBC8]/50">
+        <span className="font-mono text-[10px] tracking-[0.2em] text-[#A8BBC8]">
           {String(index + 1).padStart(2, "0")}
         </span>
 
@@ -324,7 +324,7 @@ export default async function TestimonialsOverview() {
               </span>
             </div>
 
-            <p className="mt-5 font-mono text-[10px] tracking-[0.2em] text-[#A8BBC8]/50">
+            <p className="mt-5 font-mono text-[10px] tracking-[0.2em] text-[#A8BBC8]">
               REAL WORDS / REAL EXPERIENCES
             </p>
           </div>

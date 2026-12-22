@@ -218,7 +218,7 @@ export default async function RequestAssistance() {
                   Start Here
                 </span>
 
-                <span className="font-mono text-xs text-[#A8BBC8]/60">
+                <span className="font-mono text-xs text-[#A8BBC8]">
                   01 / 02
                 </span>
               </div>

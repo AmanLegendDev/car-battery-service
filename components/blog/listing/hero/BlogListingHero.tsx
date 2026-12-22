@@ -177,7 +177,7 @@ export default function BlogListingHero({
                     className="h-1.5 w-1.5 rounded-full bg-[#FFD400]"
                   />
 
-                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#A8BBC8]/70">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#A8BBC8]">
                     Automotive Knowledge
                   </span>
                 </div>
@@ -189,14 +189,14 @@ export default function BlogListingHero({
         {/* Bottom context */}
         <div className="mt-16 border-t border-white/10 pt-5 sm:mt-20">
           <div className="flex flex-col gap-3 text-xs sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[#A8BBC8]/60">
+            <p className="text-[#A8BBC8]">
               Automotive guides, maintenance advice and practical
               vehicle information.
             </p>
 
             <a
               href={hero.primaryHref}
-              className="group inline-flex items-center gap-3 text-[#A8BBC8]/50 transition hover:text-[#FFD400]"
+              className="group inline-flex items-center gap-3 text-[#A8BBC8] transition hover:text-[#FFD400]"
             >
               <span className="h-px w-8 bg-white/15 transition group-hover:bg-[#FFD400]" />
 

@@ -101,7 +101,7 @@ function BlogPlaceholder() {
       <div className="absolute -bottom-14 -left-10 h-48 w-48 rounded-full border border-[#0D6E91]/30" />
 
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="font-mono text-[9px] tracking-[0.3em] text-[#A8BBC8]/40">
+        <span className="font-mono text-[9px] tracking-[0.3em] text-[#A8BBC8]">
           Mobile Car Services
         </span>
       </div>

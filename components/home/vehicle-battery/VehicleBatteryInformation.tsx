@@ -184,7 +184,7 @@ export default async function VehicleCareInformation() {
                 strokeWidth={1.7}
               />
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
                 Understand your vehicle
               </span>
             </div>
@@ -233,7 +233,7 @@ export default async function VehicleCareInformation() {
                 Automotive Care
               </span>
 
-              <span className="font-mono text-[9px] tracking-[0.16em] text-[#A8BBC8]/60">
+              <span className="font-mono text-[9px] tracking-[0.16em] text-[#A8BBC8]">
                 VEHICLE / 01
               </span>
             </div>
