@@ -152,7 +152,7 @@ export default async function ServiceAreasOverview() {
                 className="h-4 w-4 text-[#0D6E91]"
                 strokeWidth={1.6}
               />
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
+              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
                 Local automotive coverage
               </span>
             </div>

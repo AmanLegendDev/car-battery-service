@@ -183,7 +183,7 @@ export default async function WhyChooseUs() {
             <div className="relative overflow-hidden border-b border-white/10 bg-[#08263D] lg:border-b-0 lg:border-r">
               <div className="relative min-h-[340px] p-6 sm:min-h-[420px] sm:p-9 lg:min-h-[590px] lg:p-10">
                 {/* Location label */}
-                <div className="absolute right-6 top-6 font-mono text-[9px] tracking-[0.15em] text-[#A8BBC8]/60 sm:right-9 sm:top-9 sm:tracking-[0.2em]">
+                <div className="absolute right-6 top-6 font-mono text-[9px] tracking-[0.15em] text-[#A8BBC8] sm:right-9 sm:top-9 sm:tracking-[0.2em]">
                   RAS / {serviceRegion.toUpperCase()}
                 </div>
 
@@ -296,7 +296,7 @@ export default async function WhyChooseUs() {
                     <div className="grid gap-4 px-5 py-6 sm:grid-cols-[44px_minmax(0,1fr)_auto] sm:gap-6 sm:px-7 sm:py-8 lg:grid-cols-[48px_minmax(0,1fr)_auto] lg:gap-7 lg:px-9 lg:py-9">
                       {/* Number */}
                       <div>
-                        <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#A8BBC8]/50">
+                        <span className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#A8BBC8]">
                           {point.number}
                         </span>
                       </div>

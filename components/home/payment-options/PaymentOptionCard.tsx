@@ -119,8 +119,8 @@ export default function PaymentOptionCard({
               "relative hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border",
               "transition-all duration-500 sm:flex",
               isYellow
-                ? "border-[#FFD400]/10 text-[#A8BBC8]/35 group-hover:border-[#FFD400]/20 group-hover:text-[#FFD400]"
-                : "border-white/[0.06] text-[#A8BBC8]/30 group-hover:border-[#0D6E91]/30 group-hover:text-[#7DD3FC]",
+                ? "border-[#FFD400]/10 text-[#A8BBC8] group-hover:border-[#FFD400]/20 group-hover:text-[#FFD400]"
+                : "border-white/[0.06] text-[#A8BBC8] group-hover:border-[#0D6E91]/30 group-hover:text-[#7DD3FC]",
             ].join(" ")}
           >
             <ArrowUpRight

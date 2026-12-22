@@ -85,7 +85,7 @@ export default function PaymentOptions() {
           </p>
 
           {/* Mini trust line */}
-          <div className="mt-5 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#A8BBC8]/70">
+          <div className="mt-5 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#A8BBC8]">
             <span className="h-1 w-1 rounded-full bg-[#FFD400]" />
             Simple
             <span className="text-white/20">•</span>
