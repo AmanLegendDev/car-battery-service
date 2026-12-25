@@ -21,7 +21,6 @@ import { useRouter } from "next/navigation";
 
 import { INITIAL_BOOKING_DATA } from "./bookingData";
 
-import BookingHeader from "./BookingHeader";
 import BookingProgress from "./BookingProgress";
 
 import VehicleStep from "./steps/VehicleStep";
@@ -595,10 +594,19 @@ export default function BookingPage({
   return (
     <main className="min-h-screen bg-[#061A2B] text-white">
 
-      <section className="px-4 pb-20 pt-8 sm:px-6 lg:px-8">
+      <section className="px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36">
         <div className="mx-auto max-w-6xl">
 
-          <BookingHeader />
+          <p className="mb-6 text-sm text-[#A8BBC8]">
+            Prefer to talk to someone?{" "}
+            <a
+              href="tel:+61467037886"
+              className="font-semibold text-[#FFD400] underline-offset-4 hover:underline"
+            >
+              Call 0467 037 886
+            </a>{" "}
+            (7am to 9pm, 7 days)
+          </p>
 
           <BookingProgress
             currentStep={

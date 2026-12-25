@@ -114,7 +114,7 @@ export default function CustomerStep({
       {/* HEADER */}
 
       <p className="text-sm font-semibold text-[#FFD400]">
-        Step 2 of 4
+        Step 2 of 3
       </p>
 
     <h2 className="mt-2 max-w-full break-words text-2xl font-black leading-tight text-white sm:text-3xl">

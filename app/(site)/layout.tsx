@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/navbar/Navbar";
 import Footer from "@/components/layout/footer/Footer";
 import FloatingCallButton from "@/components/layout/floating-call/FloatingCallButton";
+import HideOnRoutes from "@/components/layout/floating-call/HideOnRoutes";
 
 export default function SiteLayout({
   children,
@@ -17,7 +18,9 @@ export default function SiteLayout({
 
       <Footer />
 
-      <FloatingCallButton />
+      <HideOnRoutes prefixes={["/book-service", "/booking"]}>
+        <FloatingCallButton />
+      </HideOnRoutes>
     </div>
   );
 }
