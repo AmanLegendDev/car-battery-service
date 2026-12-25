@@ -706,9 +706,10 @@ export default async function Footer() {
           </div>
         </section>
 
-        {/* Legal and credit */}
-        <div className="flex flex-col gap-5 py-7 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        {/* Legal links and studio credit stay in the left content lane.
+            The right-side padding reserves a clear lane for the fixed Call Now button. */}
+        <div className="flex flex-col gap-4 py-7 sm:pr-72">
+          <div className="flex flex-wrap items-center justify-start gap-x-4 gap-y-3">
             <span className="text-[10px] text-[#A8BBC8]">
               © {new Date().getFullYear()} {settings.businessName}.
               All rights reserved.
@@ -732,25 +733,31 @@ export default async function Footer() {
             >
               Terms &amp; Conditions
             </Link>
-          </div>
 
-          <a
-            href="https://amandigitalsolutions.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex w-fit items-center gap-2 text-[10px] text-[#A8BBC8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD400]"
-          >
-            <span>Built with care by</span>
-
-            <span className="font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#FFD400]">
-              Aman Digital Solutions
-            </span>
-
-            <ArrowUpRight
+            <span
               aria-hidden="true"
-              className="h-3 w-3 text-[#FFD400] transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+              className="hidden h-1 w-1 rounded-full bg-white/20 sm:block"
             />
-          </a>
+
+            <a
+              href="https://amandigitalsolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Built with care by Aman Digital Solutions (opens in a new tab)"
+              className="group inline-flex w-fit items-center gap-2 text-[10px] text-[#A8BBC8] transition-colors hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD400]"
+            >
+              <span>Built with care by</span>
+
+              <span className="font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#FFD400]">
+                Aman Digital Solutions
+              </span>
+
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3 w-3 text-[#FFD400] transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
