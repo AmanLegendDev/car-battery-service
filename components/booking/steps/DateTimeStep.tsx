@@ -118,7 +118,7 @@ export default function DateTimeStep({
   return (
     <div>
       <p className="text-sm font-semibold text-[#FFD400]">
-        Step 3
+        Appointment
       </p>
 
       <h2 className="mt-2 text-2xl font-black">

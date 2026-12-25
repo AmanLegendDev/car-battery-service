@@ -43,26 +43,37 @@ interface LocationStepProps {
 }
 
 const SERVICE_AREAS = [
-  "Wyndham Vale",
-  "Werribee",
-  "Hoppers Crossing",
-  "Tarneit",
-  "Point Cook",
-  "Eynesbury",
-  "Melton",
-  "Geelong",
-  "Lara",
-  "Melbourne",
-  "Corio",
+  "Aintree",
   "Altona",
-  "Deer Park",
-  "Manor Lakes",
+  "Altona Meadows",
   "Altona North",
-  "Little River",
-  "Point Wilson",
-  "Williamstown",
   "Caroline Springs",
+  "Corio",
+  "Deer Park",
+  "Eynesbury",
+  "Footscray",
+  "Geelong",
+  "Hoppers Crossing",
+  "Lara",
+  "Laverton",
+  "Little River",
+  "Mambourin",
+  "Manor Lakes",
+  "Melton",
+  "Point Cook",
+  "Point Wilson",
+  "Rockbank",
+  "Seabrook",
+  "Tarneit",
+  "Thornhill Park",
+  "Truganina",
+  "Weir Views",
+  "Werribee",
+  "Werribee South",
   "Williams Landing",
+  "Williamstown",
+  "Wyndham Vale",
+  "Other nearby suburb",
 ];
 
 const inputClass =
@@ -90,7 +101,7 @@ export default function LocationStep({
       {/* STEP HEADER */}
       <div>
         <p className="text-sm font-semibold text-[#FFD400]">
-          Step 4 of 4
+          Step 3 of 3
         </p>
 
         <h2 className="mt-2 text-2xl font-black text-white">
@@ -124,7 +135,7 @@ export default function LocationStep({
         <div className="space-y-5">
           {/* STREET ADDRESS */}
           <div>
-            <label className={labelClass}>
+            <label htmlFor="booking-address" className={labelClass}>
               Street address *
             </label>
 
@@ -138,6 +149,7 @@ export default function LocationStep({
               }
               placeholder="e.g. 25 Example Street"
               autoComplete="street-address"
+                id="booking-address"
               className={inputClass}
             />
           </div>
@@ -145,7 +157,7 @@ export default function LocationStep({
           {/* SUBURB + POSTCODE */}
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label className={labelClass}>
+              <label htmlFor="booking-suburb" className={labelClass}>
                 Suburb *
               </label>
 
@@ -159,12 +171,13 @@ export default function LocationStep({
                 }
                 placeholder="e.g. Werribee"
                 autoComplete="address-level2"
+                id="booking-suburb"
                 className={inputClass}
               />
             </div>
 
             <div>
-              <label className={labelClass}>
+              <label htmlFor="booking-postcode" className={labelClass}>
                 Postcode *
               </label>
 
@@ -182,6 +195,7 @@ export default function LocationStep({
                 placeholder="e.g. 3030"
                 maxLength={4}
                 autoComplete="postal-code"
+                id="booking-postcode"
                 className={inputClass}
               />
             </div>
@@ -189,7 +203,7 @@ export default function LocationStep({
 
           {/* SERVICE AREA */}
           <div>
-            <label className={labelClass}>
+            <label htmlFor="booking-area" className={labelClass}>
               Service area *
             </label>
 
@@ -200,6 +214,7 @@ export default function LocationStep({
               />
 
               <select
+                id="booking-area"
                 required
                 value={location.serviceArea}
                 onChange={(event) =>
@@ -228,7 +243,7 @@ export default function LocationStep({
 
           {/* ACCESS INSTRUCTIONS */}
           <div>
-            <label className={labelClass}>
+            <label htmlFor="booking-access" className={labelClass}>
               Access instructions
               <span className="ml-2 font-normal text-[#6F8796]">
                 (Optional)
@@ -236,6 +251,7 @@ export default function LocationStep({
             </label>
 
             <textarea
+              id="booking-access"
               value={location.accessNotes}
               onChange={(event) =>
                 onLocationChange({
